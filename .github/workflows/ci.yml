@@ -6,12 +6,10 @@ on:
   pull_request:
 
 jobs:
-  pick:
-    uses: guhcostan/ci-fallback/.github/workflows/pick.yml@main
-
   test:
-    needs: pick
-    runs-on: ${{ needs.pick.outputs.local == 'true' && github.run_attempt == '1' && fromJSON('["self-hosted","macOS","ARM64"]') || 'ubuntu-latest' }}
+    # Stays on GitHub-hosted Ubuntu: the WebGL game doesn't render in headless Chromium on the
+    # macOS notebook runner (every E2E test times out there).
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
